@@ -1,0 +1,23 @@
+Removed Pin From Net: NetName=PW+ Pin=D1-1
+Change Component Footprint: Designator=D1 Old Footprint=SMBF_L4.3-W3.6-LS5.3-RD New Footprint=TO-277-3_L6.3-W4.7-LS7.0-BR
+Change Component Comment : Designator=D1 Old Comment=SK106B New Comment=SB2060L
+Change component parameters: Designator = "D1" ("D1"); Footprint = "SMBF_L4.3-W3.6-LS5.3-RD"; UniqueID = "\PAGZLJSG" ("\PAGZLJSG")
+Change component parameters (AddParameter): Name = "Add into BOM"; Value = "yes"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Convert to PCB"; Value = "yes"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Current - Rectified"; Value = "20A"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Datasheet"; Value = "https://atta.szlcsc.com/upload/public/pdf/source/20240805/E108D7A38C416997988B542A3B45DC4F.pdf"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Device"; Value = "SB2060L"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Diode Configuration"; Value = "独立式"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "JLCPCB Part Class"; Value = "Extended Part"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "LCSC Part Name"; Value = "电压:60V 电流:20A"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "GOODWORK(固得沃克)"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part"; Value = "SB2060L"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Reverse Leakage Current (Ir)"; Value = "300uA"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Supplier"; Value = "LCSC"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Supplier Footprint"; Value = "TO-277"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Supplier Part"; Value = "C6067491"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Symbol"; Value = "SB2060L"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Voltage - DC Reverse(Vr)"; Value = "60V"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Voltage - Forward(Vf@If)"; Value = "590mV"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=PWin+ Pin=D1-1
+Added Pin To Net: NetName=PW+ Pin=D1-3

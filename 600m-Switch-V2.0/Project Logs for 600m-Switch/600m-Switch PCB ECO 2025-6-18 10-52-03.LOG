@@ -1,0 +1,59 @@
+Removed Pin From Net: NetName=24V+ Pin=K2-5
+Change Component Designator: OldDesignator=D5 NewDesignator=D6
+Change Component Designator: OldDesignator=D6 NewDesignator=D7
+Added Component: Designator=D5(SMA_L4.3-W2.6-LS5.2-RD)
+Add component (AddParameter): Name = "Add into BOM"; Value = "yes"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Convert to PCB"; Value = "yes"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Datasheet"; Value = "https://atta.szlcsc.com/upload/public/pdf/source/20181222/C83852_041FE29A925F1DAA7D9CB1F1C69076C2.pdf"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Device"; Value = "SS14_C83852"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Forward Voltage (Vf@If)"; Value = "500mV@1A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "JLCPCB Part Class"; Value = "Extended Part"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LCSC Part Name"; Value = "电压:40V 电流:1A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "onsemi(安森美)"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer Part"; Value = "SS14"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Rectified Current"; Value = "1A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Reverse Leakage Current (Ir)"; Value = "200uA@40V"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Reverse Voltage (Vr)"; Value = "40V"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier"; Value = "LCSC"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Footprint"; Value = "SMA(DO-214AC)"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Part"; Value = "C83852"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Symbol"; Value = "SS14_C83852"; VariantName = "[No Variations]"
+Added Component: Designator=K3(JZC-102M)
+Add component (AddParameter): Name = "Add into BOM"; Value = "yes"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Coil Rated Power"; Value = "450mW"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Coil Resistance"; Value = "1.28kΩ"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Coil Type"; Value = "无极性-单线圈"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Coil Voltage"; Value = "24V"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Contact Form"; Value = "一组常开:1A(单刀单掷-常开)"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Contact Material"; Value = "AgSnO2"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Contact Rating"; Value = "10A@250VAC"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Contact Resistance"; Value = "100mΩ"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Convert to PCB"; Value = "yes"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Datasheet"; Value = "https://atta.szlcsc.com/upload/public/pdf/source/20180531/C194243_6FC7D8D4B21085A6C8934B386552C14D.pdf"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Device"; Value = "HF32FV-G/24-HSTF"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "JLCPCB Part Class"; Value = "Extended Part"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LCSC Part Name"; Value = "超小型中功率24V继电器 单刀单掷-常开"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "HF(宏发)"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer Part"; Value = "HF32FV-G/24-HSTF"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Maximum Switching Current"; Value = "10A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Maximum Switching Voltage"; Value = "277V@AC"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Operate Time"; Value = "8ms"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Operating Temperature"; Value = "-40℃~+105℃"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Pin Number"; Value = "4"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Release Time"; Value = "5ms"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier"; Value = "LCSC"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Footprint"; Value = "插件,10.2x18.4mm"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Part"; Value = "C194243"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Symbol"; Value = "HF32FV-G/24-HSTF"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=CTL2+ Pin=D5-1
+Added Pin To Net: NetName=CTL- Pin=D5-2
+Added Pin To Net: NetName=PW+ Pin=K2-5
+Added Pin To Net: NetName=CTL2+ Pin=K3-1
+Added Pin To Net: NetName=CTL- Pin=K3-2
+Added Pin To Net: NetName=24V+ Pin=K3-5
+Change Net Name : Old Net Name=NetD5_2 New Net Name=NetD6_2
+Change Net Name : Old Net Name=PWP+ New Net Name=PW2+
+Added Pin To Net: NetName=PWP+ Pin=K3-3
+Added Net: Name=PWP+
+Added Member To Class: ClassName=600m-Switch Member=Component D7 SS54
+Added Member To Class: ClassName=600m-Switch Member=Component K3 JZC-102M

@@ -1,0 +1,24 @@
+Removed Pin From Net: NetName=24V- Pin=U1-5
+Change Component Footprint: Designator=U1 Old Footprint=PWRM-TH_MORNSUN_URB24XXLD-50WR3 New Footprint=PWRM-TH_URBXXXXYMD-20WR3
+Change Component Comment : Designator=U1 Old Comment=URB2424LD-60WR3 New Comment=URB2424YMD-20WR3
+Change component parameters: Designator = "U1" ("U1"); Footprint = "PWRM-TH_MORNSUN_URB24XXLD-50WR3"; UniqueID = "\ELKGVXEL" ("\ELKGVXEL")
+Change component parameters (AddParameter): Name = "Add into BOM"; Value = "yes"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Conversion Efficiency"; Value = "91%"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Convert to PCB"; Value = "yes"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Datasheet"; Value = "https://atta.szlcsc.com/upload/public/pdf/source/20201211/C970759_8923F59D65ECF09077B58E890D9284E5.pdf"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Device"; Value = "URB2424YMD-20WR3"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "input voltage (Vdc)"; Value = "9V~36V"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Insulated Voltage"; Value = "1.5kV"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "JLCPCB Part Class"; Value = "Extended Part"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "LCSC Part Name"; Value = "URB2424YMD-20WR3"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "MORNSUN(½ðÉýÑô)"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part"; Value = "URB2424YMD-20WR3"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Number of channel"; Value = "1"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Output Current (Max)"; Value = "833mA"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Output Voltage"; Value = "24V"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Power"; Value = "20W"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Supplier"; Value = "LCSC"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Supplier Footprint"; Value = "DIP,25.4x25.4mm"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Supplier Part"; Value = "C2687386"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Symbol"; Value = "URB2424YMD-20WR3"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=24V- Pin=U1-6

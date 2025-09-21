@@ -1,0 +1,121 @@
+Removed Pin From Net: NetName=CTL2+ Pin=D4-1
+Removed Pin From Net: NetName=CTL2- Pin=D4-2
+Removed Pin From Net: NetName=PWin+ Pin=H2-1
+Removed Pin From Net: NetName=PW+ Pin=K1-5
+Removed Pin From Net: NetName=CTL2+ Pin=K2-1
+Removed Pin From Net: NetName=CTL2- Pin=K2-2
+Removed Pin From Net: NetName=PW+ Pin=K2-5
+Removed Pin From Net: NetName=24V+ Pin=K3-5
+Added Component: Designator=D2(TO-277-3_L6.3-W4.7-LS7.0-BR)
+Add component (AddParameter): Name = "Add into BOM"; Value = "yes"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Convert to PCB"; Value = "yes"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Current - Rectified"; Value = "20A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Datasheet"; Value = "https://atta.szlcsc.com/upload/public/pdf/source/20240805/E108D7A38C416997988B542A3B45DC4F.pdf"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Device"; Value = "SB2060L"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Diode Configuration"; Value = "独立式"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "JLCPCB Part Class"; Value = "Extended Part"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LCSC Part Name"; Value = "电压:60V 电流:20A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "GOODWORK(固得沃克)"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer Part"; Value = "SB2060L"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Reverse Leakage Current (Ir)"; Value = "300uA"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier"; Value = "LCSC"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Footprint"; Value = "TO-277"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Part"; Value = "C6067491"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Symbol"; Value = "SB2060L"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Voltage - DC Reverse(Vr)"; Value = "60V"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Voltage - Forward(Vf@If)"; Value = "590mV"; VariantName = "[No Variations]"
+Added Component: Designator=F1(FUSE-TH_L24.1-W3.0-P10.20-D1.2-S2.0)
+Add component (AddParameter): Name = "Add into BOM"; Value = "yes"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Convert to PCB"; Value = "yes"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Current - Max"; Value = "40A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Datasheet"; Value = "https://atta.szlcsc.com/upload/public/pdf/source/20190402/C369097_098D69FB3F8C11406977E7DFA4988746.pdf"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Device"; Value = "JK60-500"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Hold Current"; Value = "5A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "JLCPCB Part Class"; Value = "Extended Part"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LCSC Part Name"; Value = "60V 5A 插件自恢复"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "JK(金科)"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer Part"; Value = "JK60-500"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Operating Temperature"; Value = "-40℃~+85℃"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Power Dissipation"; Value = "3.5W"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Resistance - Initial (Ri) (Min)"; Value = "20mΩ"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Resistance - Post Trip (R1) (Max)"; Value = "60mΩ"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier"; Value = "LCSC"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Footprint"; Value = "插件"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Part"; Value = "C369097"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Symbol"; Value = "JK60-500_C369097"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Time to Trip(Max)"; Value = "24s"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Trip Current"; Value = "10A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Voltage - Max"; Value = "60V"; VariantName = "[No Variations]"
+Added Component: Designator=F2(FUSE-TH_L24.1-W3.0-P10.20-D1.2-S2.0)
+Add component (AddParameter): Name = "Add into BOM"; Value = "yes"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Convert to PCB"; Value = "yes"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Current - Max"; Value = "40A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Datasheet"; Value = "https://atta.szlcsc.com/upload/public/pdf/source/20190402/C369097_098D69FB3F8C11406977E7DFA4988746.pdf"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Device"; Value = "JK60-500"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Hold Current"; Value = "5A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "JLCPCB Part Class"; Value = "Extended Part"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LCSC Part Name"; Value = "60V 5A 插件自恢复"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "JK(金科)"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer Part"; Value = "JK60-500"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Operating Temperature"; Value = "-40℃~+85℃"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Power Dissipation"; Value = "3.5W"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Resistance - Initial (Ri) (Min)"; Value = "20mΩ"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Resistance - Post Trip (R1) (Max)"; Value = "60mΩ"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier"; Value = "LCSC"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Footprint"; Value = "插件"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Part"; Value = "C369097"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Symbol"; Value = "JK60-500_C369097"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Time to Trip(Max)"; Value = "24s"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Trip Current"; Value = "10A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Voltage - Max"; Value = "60V"; VariantName = "[No Variations]"
+Added Component: Designator=F3(FUSE-TH_L24.1-W3.0-P10.20-D1.2-S2.0)
+Add component (AddParameter): Name = "Add into BOM"; Value = "yes"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Convert to PCB"; Value = "yes"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Current - Max"; Value = "40A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Datasheet"; Value = "https://atta.szlcsc.com/upload/public/pdf/source/20190402/C369097_098D69FB3F8C11406977E7DFA4988746.pdf"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Device"; Value = "JK60-500"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Hold Current"; Value = "5A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "JLCPCB Part Class"; Value = "Extended Part"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LCSC Part Name"; Value = "60V 5A 插件自恢复"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "JK(金科)"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer Part"; Value = "JK60-500"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Operating Temperature"; Value = "-40℃~+85℃"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Power Dissipation"; Value = "3.5W"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Resistance - Initial (Ri) (Min)"; Value = "20mΩ"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Resistance - Post Trip (R1) (Max)"; Value = "60mΩ"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier"; Value = "LCSC"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Footprint"; Value = "插件"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Part"; Value = "C369097"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Symbol"; Value = "JK60-500_C369097"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Time to Trip(Max)"; Value = "24s"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Trip Current"; Value = "10A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Voltage - Max"; Value = "60V"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=PW+ Pin=D2-3
+Added Pin To Net: NetName=CTL1+ Pin=D4-1
+Added Pin To Net: NetName=PW+ Pin=F1-2
+Added Pin To Net: NetName=PW+ Pin=F2-2
+Added Pin To Net: NetName=PW+ Pin=F3-2
+Added Pin To Net: NetName=CTL1+ Pin=K2-1
+Change Net Name : Old Net Name=PW2+ New Net Name=PWS2+
+Change Net Name : Old Net Name=PWin+ New Net Name=PW1in+
+Change Net Name : Old Net Name=PWS+ New Net Name=PWS1+
+Added Pin To Net: NetName=CTL1- Pin=D4-2
+Added Pin To Net: NetName=CTL1- Pin=K2-2
+Added Net: Name=CTL1-
+Added Pin To Net: NetName=NetF1_1 Pin=F1-1
+Added Pin To Net: NetName=NetF1_1 Pin=K1-5
+Added Net: Name=NetF1_1
+Added Pin To Net: NetName=NetF2_1 Pin=F2-1
+Added Pin To Net: NetName=NetF2_1 Pin=K2-5
+Added Net: Name=NetF2_1
+Added Pin To Net: NetName=NetF3_1 Pin=F3-1
+Added Pin To Net: NetName=NetF3_1 Pin=K3-5
+Added Net: Name=NetF3_1
+Added Pin To Net: NetName=PW2in+ Pin=D2-1
+Added Pin To Net: NetName=PW2in+ Pin=D2-2
+Added Pin To Net: NetName=PW2in+ Pin=H2-1
+Added Net: Name=PW2in+
+Added Member To Class: ClassName=600m-Switch Member=Component D2 SB2060L
+Added Member To Class: ClassName=600m-Switch Member=Component F1 JK60-500
+Added Member To Class: ClassName=600m-Switch Member=Component F2 JK60-500
+Added Member To Class: ClassName=600m-Switch Member=Component F3 JK60-500

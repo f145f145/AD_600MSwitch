@@ -1,0 +1,4 @@
+Added Pin To Net: NetName=PW2in+ Pin=D1-1
+Added Pin To Net: NetName=PW2in+ Pin=D1-2
+Added Pin To Net: NetName=PW2in+ Pin=H1-1
+Change Net Name : Old Net Name=PW2in+ New Net Name=PWin+

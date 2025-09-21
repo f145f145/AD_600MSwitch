@@ -1,0 +1,562 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD24\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">2025/7/4</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">10:22:07</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:01</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc" class="file"><acronym title="D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc">D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">74</td></tr>
+</table>
+</td>
+</table><a name="IDNYB4GF252RYVEIINS1MWIOLUVKW53EPFJ2TU00NVCYC315JY0UCL"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID4H0AKK5SZA5EDJV505UDYLAUJHY15O0XIFYPEDL04FKQP33LODMI">Clearance Constraint (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDVBKTMPTBAIA1HMI5XRMI2VJ5ME1HWBUAXEAVNVMUQEHXOWJXOYCL">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDI2W4J1ZY1E5WMNFXSALMIT1EKD23JTF4LURA4MLFZWNLMQQDPIND">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID0HC3A0VY0FGYEQWRI5JLKNML5EWSWGBBKJZ41ZO2FXJPVLJKXA4P">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDIAUXKU0GB2GOMJIPYXC5NU3I2J0TYU5VSACOWSJLXR5ZPG3GFQBP">Width Constraint (Min=0.254mm) (Max=10mm) (Preferred=2mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDNL1ISW3CCTXTJZMLY3E2SK5STIWOIMET1KJRQDFOQCZO1MKHNHSM">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDVTH42XCOF1NWIMIUSOBQUHLY2P3NXNAE23KLZNEV5DHN0BEBGMJH">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDV3GAT5YPMONJHR2NJD0ZPXU42BDVJRSXDQWZKQLRLVN52TK35KBP">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXBVUS2N2F2K4B0TPARYYI4CJJJVCL3UQSVI0BHNRNOXBFDA1N3OP">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">2</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID3ZBTGMV2HHM3MBVKTAWOEJWYZGA3UXSDCT51ZZD2SYSPQS0QDYAJ">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</a></td>
+<td class="column2">66</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID13M0IA3C0GFQMWFWAG01GKWNTO23R0WTHH2VUEB5ECA4KXHPETIE">Silk to Silk (Clearance=0.254mm) (All),(All)</a></td>
+<td class="column2">2</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDN5NAUNNHA3WSHDNW0YX442BKNBBU3I30GLGK4JPN3RQ2NMDWBCRN">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID3USSYGXO5SBCOKEY2OAXT5DHRFGWTL0OZROXPTHKXEO3YNWYAVVL">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">74</td>
+</tr>
+</table><br><a name="IDVTH42XCOF1NWIMIUSOBQUHLY2P3NXNAE23KLZNEV5DHN0BEBGMJH"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1111.58mil|Location2.X=1250.625mil|Location1.Y=5048.588mil|Location2.Y=5187.633mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1111.58mil|Location2.X=1250.625mil|Location1.Y=5048.588mil|Location2.Y=5187.633mil|Absolute=True">Hole Size Constraint: (3.5mm &gt; 2.54mm) Pad Free-1(30mm,130mm) on Multi-Layer Actual Hole Size = 3.5mm</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1111.58mil|Location2.X=1250.625mil|Location1.Y=2686.383mil|Location2.Y=2825.428mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1111.58mil|Location2.X=1250.625mil|Location1.Y=2686.383mil|Location2.Y=2825.428mil|Absolute=True">Hole Size Constraint: (3.5mm &gt; 2.54mm) Pad Free-1(30mm,70mm) on Multi-Layer Actual Hole Size = 3.5mm</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3276.934mil|Location2.X=3415.979mil|Location1.Y=5048.588mil|Location2.Y=5187.633mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3276.934mil|Location2.X=3415.979mil|Location1.Y=5048.588mil|Location2.Y=5187.633mil|Absolute=True">Hole Size Constraint: (3.5mm &gt; 2.54mm) Pad Free-1(85mm,130mm) on Multi-Layer Actual Hole Size = 3.5mm</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3276.934mil|Location2.X=3415.979mil|Location1.Y=2686.383mil|Location2.Y=2825.428mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3276.934mil|Location2.X=3415.979mil|Location1.Y=2686.383mil|Location2.Y=2825.428mil|Absolute=True">Hole Size Constraint: (3.5mm &gt; 2.54mm) Pad Free-1(85mm,70mm) on Multi-Layer Actual Hole Size = 3.5mm</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDXBVUS2N2F2K4B0TPARYYI4CJJJVCL3UQSVI0BHNRNOXBFDA1N3OP"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1361.098mil|Location2.X=1372.348mil|Location1.Y=4909.375mil|Location2.Y=4920.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1361.098mil|Location2.X=1372.348mil|Location1.Y=4909.375mil|Location2.Y=4920.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.174mm &lt; 0.254mm) Between Pad D1-1(33.968mm,123.941mm) on Bottom Layer And Pad D1-2(33.968mm,125.741mm) on Bottom Layer [Bottom Solder] Mask Sliver [0.174mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1363.775mil|Location2.X=1375.025mil|Location1.Y=4673.942mil|Location2.Y=4685.192mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1363.775mil|Location2.X=1375.025mil|Location1.Y=4673.942mil|Location2.Y=4685.192mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.174mm &lt; 0.254mm) Between Pad D2-1(34.036mm,117.961mm) on Bottom Layer And Pad D2-2(34.036mm,119.761mm) on Bottom Layer [Bottom Solder] Mask Sliver [0.174mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID3ZBTGMV2HHM3MBVKTAWOEJWYZGA3UXSDCT51ZZD2SYSPQS0QDYAJ"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1303.373mil|Location2.X=1314.623mil|Location1.Y=4875.949mil|Location2.Y=4887.199mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1303.373mil|Location2.X=1314.623mil|Location1.Y=4875.949mil|Location2.Y=4887.199mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.149mm &lt; 0.254mm) Between Pad D1-1(33.968mm,123.941mm) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.149mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1325.792mil|Location2.X=1337.042mil|Location1.Y=4843.892mil|Location2.Y=4855.142mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1325.792mil|Location2.X=1337.042mil|Location1.Y=4843.892mil|Location2.Y=4855.142mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad D1-1(33.968mm,123.941mm) on Bottom Layer And Track (33.818mm,122.491mm)(33.818mm,123.05mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1325.792mil|Location2.X=1337.042mil|Location1.Y=4903.993mil|Location2.Y=4915.243mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1325.792mil|Location2.X=1337.042mil|Location1.Y=4903.993mil|Location2.Y=4915.243mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad D1-1(33.968mm,123.941mm) on Bottom Layer And Track (33.818mm,124.832mm)(33.818mm,124.85mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1325.792mil|Location2.X=1337.042mil|Location1.Y=4914.757mil|Location2.Y=4926.007mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1325.792mil|Location2.X=1337.042mil|Location1.Y=4914.757mil|Location2.Y=4926.007mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad D1-2(33.968mm,125.741mm) on Bottom Layer And Track (33.818mm,124.832mm)(33.818mm,124.85mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1325.792mil|Location2.X=1337.042mil|Location1.Y=4974.858mil|Location2.Y=4986.108mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1325.792mil|Location2.X=1337.042mil|Location1.Y=4974.858mil|Location2.Y=4986.108mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad D1-2(33.968mm,125.741mm) on Bottom Layer And Track (33.818mm,126.632mm)(33.818mm,127.191mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1573.823mil|Location2.X=1585.073mil|Location1.Y=4836.459mil|Location2.Y=4847.709mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1573.823mil|Location2.X=1585.073mil|Location1.Y=4836.459mil|Location2.Y=4847.709mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad D1-3(38.168mm,124.841mm) on Bottom Layer And Track (40.118mm,122.491mm)(40.118mm,122.861mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1573.823mil|Location2.X=1585.073mil|Location1.Y=4982.291mil|Location2.Y=4993.541mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1573.823mil|Location2.X=1585.073mil|Location1.Y=4982.291mil|Location2.Y=4993.541mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad D1-3(38.168mm,124.841mm) on Bottom Layer And Track (40.118mm,126.821mm)(40.118mm,127.191mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1306.051mil|Location2.X=1317.301mil|Location1.Y=4640.516mil|Location2.Y=4651.766mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1306.051mil|Location2.X=1317.301mil|Location1.Y=4640.516mil|Location2.Y=4651.766mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.149mm &lt; 0.254mm) Between Pad D2-1(34.036mm,117.961mm) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.149mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1328.469mil|Location2.X=1339.719mil|Location1.Y=4608.459mil|Location2.Y=4619.709mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1328.469mil|Location2.X=1339.719mil|Location1.Y=4608.459mil|Location2.Y=4619.709mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad D2-1(34.036mm,117.961mm) on Bottom Layer And Track (33.886mm,116.511mm)(33.886mm,117.07mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1328.469mil|Location2.X=1339.719mil|Location1.Y=4668.56mil|Location2.Y=4679.81mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1328.469mil|Location2.X=1339.719mil|Location1.Y=4668.56mil|Location2.Y=4679.81mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad D2-1(34.036mm,117.961mm) on Bottom Layer And Track (33.886mm,118.852mm)(33.886mm,118.87mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1328.469mil|Location2.X=1339.719mil|Location1.Y=4679.324mil|Location2.Y=4690.574mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1328.469mil|Location2.X=1339.719mil|Location1.Y=4679.324mil|Location2.Y=4690.574mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad D2-2(34.036mm,119.761mm) on Bottom Layer And Track (33.886mm,118.852mm)(33.886mm,118.87mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1328.469mil|Location2.X=1339.719mil|Location1.Y=4739.425mil|Location2.Y=4750.675mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1328.469mil|Location2.X=1339.719mil|Location1.Y=4739.425mil|Location2.Y=4750.675mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad D2-2(34.036mm,119.761mm) on Bottom Layer And Track (33.886mm,120.652mm)(33.886mm,121.211mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1576.5mil|Location2.X=1587.75mil|Location1.Y=4601.026mil|Location2.Y=4612.276mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1576.5mil|Location2.X=1587.75mil|Location1.Y=4601.026mil|Location2.Y=4612.276mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad D2-3(38.236mm,118.861mm) on Bottom Layer And Track (40.186mm,116.511mm)(40.186mm,116.881mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1576.5mil|Location2.X=1587.75mil|Location1.Y=4746.858mil|Location2.Y=4758.108mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1576.5mil|Location2.X=1587.75mil|Location1.Y=4746.858mil|Location2.Y=4758.108mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad D2-3(38.236mm,118.861mm) on Bottom Layer And Track (40.186mm,120.841mm)(40.186mm,121.211mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1675.486mil|Location2.X=1686.736mil|Location1.Y=5075.634mil|Location2.Y=5086.884mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1675.486mil|Location2.X=1686.736mil|Location1.Y=5075.634mil|Location2.Y=5086.884mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.096mm &lt; 0.254mm) Between Pad D3-1(43.012mm,128.016mm) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.096mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1675.11mil|Location2.X=1686.36mil|Location1.Y=4993.119mil|Location2.Y=5004.369mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1675.11mil|Location2.X=1686.36mil|Location1.Y=4993.119mil|Location2.Y=5004.369mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.096mm &lt; 0.254mm) Between Pad D3-1(43.012mm,128.016mm) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.096mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1731.855mil|Location2.X=1743.105mil|Location1.Y=4995.005mil|Location2.Y=5006.255mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1731.855mil|Location2.X=1743.105mil|Location1.Y=4995.005mil|Location2.Y=5006.255mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad D3-1(43.012mm,128.016mm) on Bottom Layer And Track (44.328mm,126.59mm)(44.328mm,129.442mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1876.473mil|Location2.X=1887.723mil|Location1.Y=5075.702mil|Location2.Y=5086.952mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1876.473mil|Location2.X=1887.723mil|Location1.Y=5075.702mil|Location2.Y=5086.952mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.099mm &lt; 0.254mm) Between Pad D3-2(47.412mm,128.016mm) on Bottom Layer And Track (47.805mm,129.192mm)(47.812mm,129.431mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.099mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1876.85mil|Location2.X=1888.1mil|Location1.Y=4992.824mil|Location2.Y=5004.074mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1876.85mil|Location2.X=1888.1mil|Location1.Y=4992.824mil|Location2.Y=5004.074mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.111mm &lt; 0.254mm) Between Pad D3-2(47.412mm,128.016mm) on Bottom Layer And Track (47.808mm,126.59mm)(47.815mm,126.829mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.111mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2118.116mil|Location2.X=2129.366mil|Location1.Y=2895.486mil|Location2.Y=2906.736mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2118.116mil|Location2.X=2129.366mil|Location1.Y=2895.486mil|Location2.Y=2906.736mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.096mm &lt; 0.254mm) Between Pad D4-1(54.991mm,74mm) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.096mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2200.631mil|Location2.X=2211.881mil|Location1.Y=2895.11mil|Location2.Y=2906.36mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2200.631mil|Location2.X=2211.881mil|Location1.Y=2895.11mil|Location2.Y=2906.36mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.096mm &lt; 0.254mm) Between Pad D4-1(54.991mm,74mm) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.096mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2120.005mil|Location2.X=2131.255mil|Location1.Y=2951.855mil|Location2.Y=2963.105mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2120.005mil|Location2.X=2131.255mil|Location1.Y=2951.855mil|Location2.Y=2963.105mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad D4-1(54.991mm,74mm) on Bottom Layer And Track (53.565mm,75.316mm)(56.417mm,75.316mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2118.048mil|Location2.X=2129.298mil|Location1.Y=3096.473mil|Location2.Y=3107.723mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2118.048mil|Location2.X=2129.298mil|Location1.Y=3096.473mil|Location2.Y=3107.723mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.099mm &lt; 0.254mm) Between Pad D4-2(54.991mm,78.4mm) on Bottom Layer And Track (53.576mm,78.8mm)(53.815mm,78.793mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.099mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2200.926mil|Location2.X=2212.176mil|Location1.Y=3096.85mil|Location2.Y=3108.1mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2200.926mil|Location2.X=2212.176mil|Location1.Y=3096.85mil|Location2.Y=3108.1mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.111mm &lt; 0.254mm) Between Pad D4-2(54.991mm,78.4mm) on Bottom Layer And Track (56.178mm,78.803mm)(56.417mm,78.796mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.111mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2363.119mil|Location2.X=2374.369mil|Location1.Y=2833.64mil|Location2.Y=2844.89mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2363.119mil|Location2.X=2374.369mil|Location1.Y=2833.64mil|Location2.Y=2844.89mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.096mm &lt; 0.254mm) Between Pad D5-1(61.214mm,71.796mm) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.096mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2445.634mil|Location2.X=2456.884mil|Location1.Y=2833.264mil|Location2.Y=2844.514mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2445.634mil|Location2.X=2456.884mil|Location1.Y=2833.264mil|Location2.Y=2844.514mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.096mm &lt; 0.254mm) Between Pad D5-1(61.214mm,71.796mm) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.096mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2443.745mil|Location2.X=2454.995mil|Location1.Y=2776.895mil|Location2.Y=2788.145mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2443.745mil|Location2.X=2454.995mil|Location1.Y=2776.895mil|Location2.Y=2788.145mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad D5-1(61.214mm,71.796mm) on Bottom Layer And Track (59.788mm,70.48mm)(62.64mm,70.48mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2362.824mil|Location2.X=2374.074mil|Location1.Y=2631.9mil|Location2.Y=2643.15mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2362.824mil|Location2.X=2374.074mil|Location1.Y=2631.9mil|Location2.Y=2643.15mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.111mm &lt; 0.254mm) Between Pad D5-2(61.214mm,67.396mm) on Bottom Layer And Track (59.788mm,67mm)(60.027mm,66.993mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.111mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2445.702mil|Location2.X=2456.952mil|Location1.Y=2632.277mil|Location2.Y=2643.527mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2445.702mil|Location2.X=2456.952mil|Location1.Y=2632.277mil|Location2.Y=2643.527mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.099mm &lt; 0.254mm) Between Pad D5-2(61.214mm,67.396mm) on Bottom Layer And Track (62.39mm,67.003mm)(62.629mm,66.996mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.099mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3520.194mil|Location2.X=3531.444mil|Location1.Y=4591.58mil|Location2.Y=4602.83mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3520.194mil|Location2.X=3531.444mil|Location1.Y=4591.58mil|Location2.Y=4602.83mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.127mm &lt; 0.254mm) Between Pad D6-1(89.698mm,117.602mm) on Bottom Layer And Track (89.556mm,116.246mm)(89.556mm,116.629mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.127mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3520.194mil|Location2.X=3531.444mil|Location1.Y=4657.17mil|Location2.Y=4668.42mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3520.194mil|Location2.X=3531.444mil|Location1.Y=4657.17mil|Location2.Y=4668.42mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.127mm &lt; 0.254mm) Between Pad D6-1(89.698mm,117.602mm) on Bottom Layer And Track (89.556mm,118.575mm)(89.556mm,118.958mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.127mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3725.556mil|Location2.X=3736.806mil|Location1.Y=4657.67mil|Location2.Y=4668.92mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3725.556mil|Location2.X=3736.806mil|Location1.Y=4657.67mil|Location2.Y=4668.92mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.152mm &lt; 0.254mm) Between Pad D6-2(94.706mm,117.602mm) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.152mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3725.556mil|Location2.X=3736.806mil|Location1.Y=4591.08mil|Location2.Y=4602.33mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3725.556mil|Location2.X=3736.806mil|Location1.Y=4591.08mil|Location2.Y=4602.33mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.152mm &lt; 0.254mm) Between Pad D6-2(94.706mm,117.602mm) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.152mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3679.846mil|Location2.X=3691.096mil|Location1.Y=4594.079mil|Location2.Y=4605.329mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3679.846mil|Location2.X=3691.096mil|Location1.Y=4594.079mil|Location2.Y=4605.329mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.127mm &lt; 0.254mm) Between Pad D6-2(94.706mm,117.602mm) on Bottom Layer And Track (93.471mm,116.246mm)(93.471mm,118.958mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.127mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3530.194mil|Location2.X=3541.444mil|Location1.Y=4436.58mil|Location2.Y=4447.83mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3530.194mil|Location2.X=3541.444mil|Location1.Y=4436.58mil|Location2.Y=4447.83mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.127mm &lt; 0.254mm) Between Pad D7-1(89.952mm,113.665mm) on Bottom Layer And Track (89.81mm,112.309mm)(89.81mm,112.692mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.127mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3530.194mil|Location2.X=3541.444mil|Location1.Y=4502.17mil|Location2.Y=4513.42mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3530.194mil|Location2.X=3541.444mil|Location1.Y=4502.17mil|Location2.Y=4513.42mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.127mm &lt; 0.254mm) Between Pad D7-1(89.952mm,113.665mm) on Bottom Layer And Track (89.81mm,114.638mm)(89.81mm,115.021mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.127mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3735.556mil|Location2.X=3746.806mil|Location1.Y=4436.08mil|Location2.Y=4447.33mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3735.556mil|Location2.X=3746.806mil|Location1.Y=4436.08mil|Location2.Y=4447.33mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.152mm &lt; 0.254mm) Between Pad D7-2(94.96mm,113.665mm) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.152mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3735.556mil|Location2.X=3746.806mil|Location1.Y=4502.67mil|Location2.Y=4513.92mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3735.556mil|Location2.X=3746.806mil|Location1.Y=4502.67mil|Location2.Y=4513.92mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.152mm &lt; 0.254mm) Between Pad D7-2(94.96mm,113.665mm) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.152mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3689.846mil|Location2.X=3701.096mil|Location1.Y=4439.079mil|Location2.Y=4450.329mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3689.846mil|Location2.X=3701.096mil|Location1.Y=4439.079mil|Location2.Y=4450.329mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.127mm &lt; 0.254mm) Between Pad D7-2(94.96mm,113.665mm) on Bottom Layer And Track (93.725mm,112.309mm)(93.725mm,115.021mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.127mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2600.822mil|Location2.X=2612.072mil|Location1.Y=5110.408mil|Location2.Y=5123.061mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2600.822mil|Location2.X=2612.072mil|Location1.Y=5110.408mil|Location2.Y=5123.061mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad F1-1(67.036mm,130.445mm) on Multi-Layer And Track (60.036mm,129.895mm)(66.048mm,129.895mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2666.352mil|Location2.X=2677.602mil|Location1.Y=5111.813mil|Location2.Y=5124.515mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2666.352mil|Location2.X=2677.602mil|Location1.Y=5111.813mil|Location2.Y=5124.515mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad F1-1(67.036mm,130.445mm) on Multi-Layer And Track (68.024mm,129.895mm)(84.236mm,129.895mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3002.399mil|Location2.X=3013.649mil|Location1.Y=5226.938mil|Location2.Y=5239.641mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3002.399mil|Location2.X=3013.649mil|Location1.Y=5226.938mil|Location2.Y=5239.641mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad F1-2(77.236mm,132.445mm) on Multi-Layer And Track (60.036mm,132.995mm)(76.248mm,132.995mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3067.927mil|Location2.X=3079.177mil|Location1.Y=5225.536mil|Location2.Y=5238.19mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3067.927mil|Location2.X=3079.177mil|Location1.Y=5225.536mil|Location2.Y=5238.19mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad F1-2(77.236mm,132.445mm) on Multi-Layer And Track (78.224mm,132.995mm)(84.236mm,132.995mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1267.398mil|Location2.X=1278.648mil|Location1.Y=3056.937mil|Location2.Y=3069.64mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1267.398mil|Location2.X=1278.648mil|Location1.Y=3056.937mil|Location2.Y=3069.64mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad F2-1(33.167mm,77.327mm) on Multi-Layer And Track (15.967mm,77.877mm)(32.179mm,77.877mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1332.928mil|Location2.X=1344.178mil|Location1.Y=3055.535mil|Location2.Y=3068.189mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1332.928mil|Location2.X=1344.178mil|Location1.Y=3055.535mil|Location2.Y=3068.189mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad F2-1(33.167mm,77.327mm) on Multi-Layer And Track (34.155mm,77.877mm)(40.167mm,77.877mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=865.822mil|Location2.X=877.072mil|Location1.Y=2940.407mil|Location2.Y=2953.06mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=865.822mil|Location2.X=877.072mil|Location1.Y=2940.407mil|Location2.Y=2953.06mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad F2-2(22.967mm,75.327mm) on Multi-Layer And Track (15.967mm,74.777mm)(21.979mm,74.777mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=931.351mil|Location2.X=942.601mil|Location1.Y=2941.811mil|Location2.Y=2954.514mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=931.351mil|Location2.X=942.601mil|Location1.Y=2941.811mil|Location2.Y=2954.514mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad F2-2(22.967mm,75.327mm) on Multi-Layer And Track (23.955mm,74.777mm)(40.167mm,74.777mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2775.822mil|Location2.X=2787.072mil|Location1.Y=3210.408mil|Location2.Y=3223.061mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2775.822mil|Location2.X=2787.072mil|Location1.Y=3210.408mil|Location2.Y=3223.061mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad F3-1(71.481mm,82.185mm) on Multi-Layer And Track (64.481mm,81.635mm)(70.493mm,81.635mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2841.352mil|Location2.X=2852.602mil|Location1.Y=3211.813mil|Location2.Y=3224.515mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2841.352mil|Location2.X=2852.602mil|Location1.Y=3211.813mil|Location2.Y=3224.515mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad F3-1(71.481mm,82.185mm) on Multi-Layer And Track (72.469mm,81.635mm)(88.681mm,81.635mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3177.399mil|Location2.X=3188.649mil|Location1.Y=3326.938mil|Location2.Y=3339.641mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3177.399mil|Location2.X=3188.649mil|Location1.Y=3326.938mil|Location2.Y=3339.641mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad F3-2(81.681mm,84.185mm) on Multi-Layer And Track (64.481mm,84.735mm)(80.693mm,84.735mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3242.927mil|Location2.X=3254.177mil|Location1.Y=3325.536mil|Location2.Y=3338.19mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3242.927mil|Location2.X=3254.177mil|Location1.Y=3325.536mil|Location2.Y=3338.19mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.104mm &lt; 0.254mm) Between Pad F3-2(81.681mm,84.185mm) on Multi-Layer And Track (82.669mm,84.735mm)(88.681mm,84.735mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3224.584mil|Location2.X=3232.251mil|Location1.Y=5110.144mil|Location2.Y=5117.81mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3224.584mil|Location2.X=3232.251mil|Location1.Y=5110.144mil|Location2.Y=5117.81mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Free-1(85mm,130mm) on Multi-Layer And Track (68.024mm,129.895mm)(84.236mm,129.895mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3312.544mil|Location2.X=3320.21mil|Location1.Y=5232.191mil|Location2.Y=5239.857mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3312.544mil|Location2.X=3320.21mil|Location1.Y=5232.191mil|Location2.Y=5239.857mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Free-1(85mm,130mm) on Multi-Layer And Track (78.224mm,132.995mm)(84.236mm,132.995mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3312.544mil|Location2.X=3320.21mil|Location1.Y=5175.712mil|Location2.Y=5183.379mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3312.544mil|Location2.X=3320.21mil|Location1.Y=5175.712mil|Location2.Y=5183.379mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Free-1(85mm,130mm) on Multi-Layer And Track (84.236mm,129.895mm)(84.236mm,132.995mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1579.375mil|Location2.X=1590.625mil|Location1.Y=5194.799mil|Location2.Y=5206.049mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1579.375mil|Location2.X=1590.625mil|Location1.Y=5194.799mil|Location2.Y=5206.049mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.253mm &lt; 0.254mm) Between Pad Free-2(40.259mm,131.064mm) on Multi-Layer And Text "¶æ»ú¿ØÖÆ" (35.17mm,132.245mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.253mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1583.959mil|Location2.X=1595.209mil|Location1.Y=5192.517mil|Location2.Y=5203.767mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1583.959mil|Location2.X=1595.209mil|Location1.Y=5192.517mil|Location2.Y=5203.767mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.151mm &lt; 0.254mm) Between Pad Free-2(40.259mm,131.064mm) on Multi-Layer And Text "¶æ»ú¿ØÖÆ" (42.672mm,132.265mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.151mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1577.574mil|Location2.X=1588.824mil|Location1.Y=5114.262mil|Location2.Y=5125.512mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1577.574mil|Location2.X=1588.824mil|Location1.Y=5114.262mil|Location2.Y=5125.512mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad Free-2(40.259mm,131.064mm) on Multi-Layer And Text "¸º" (40.767mm,128.448mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2426.895mil|Location2.X=2434.561mil|Location1.Y=5110.144mil|Location2.Y=5117.81mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2426.895mil|Location2.X=2434.561mil|Location1.Y=5110.144mil|Location2.Y=5117.81mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad K1-3(61.816mm,131.064mm) on Multi-Layer And Track (60.036mm,129.895mm)(66.048mm,129.895mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1483.317mil|Location2.X=1490.984mil|Location1.Y=2940.143mil|Location2.Y=2947.809mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1483.317mil|Location2.X=1490.984mil|Location1.Y=2940.143mil|Location2.Y=2947.809mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad K2-4(39.022mm,74.85mm) on Multi-Layer And Track (23.955mm,74.777mm)(40.167mm,74.777mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1577.544mil|Location2.X=1585.21mil|Location1.Y=2940.143mil|Location2.Y=2947.809mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1577.544mil|Location2.X=1585.21mil|Location1.Y=2940.143mil|Location2.Y=2947.809mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad K2-4(39.022mm,74.85mm) on Multi-Layer And Track (40.167mm,74.777mm)(40.167mm,77.877mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=531.786mil|Location2.X=539.452mil|Location1.Y=4720.576mil|Location2.Y=4728.243mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=531.786mil|Location2.X=539.452mil|Location1.Y=4720.576mil|Location2.Y=4728.243mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U2-1(14.2mm,118mm) on Multi-Layer And Track (12mm,120mm)(68mm,120mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=473.235mil|Location2.X=484.485mil|Location1.Y=4640.044mil|Location2.Y=4651.294mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=473.235mil|Location2.X=484.485mil|Location1.Y=4640.044mil|Location2.Y=4651.294mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.072mm &lt; 0.254mm) Between Pad U2-1(14.2mm,118mm) on Multi-Layer And Track (12mm,80mm)(12mm,120mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.072mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=473.235mil|Location2.X=484.485mil|Location1.Y=3222.721mil|Location2.Y=3233.971mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=473.235mil|Location2.X=484.485mil|Location1.Y=3222.721mil|Location2.Y=3233.971mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.072mm &lt; 0.254mm) Between Pad U2-2(14.2mm,82mm) on Multi-Layer And Track (12mm,80mm)(12mm,120mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.072mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=554.034mil|Location2.X=561.7mil|Location1.Y=3145.773mil|Location2.Y=3153.44mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=554.034mil|Location2.X=561.7mil|Location1.Y=3145.773mil|Location2.Y=3153.44mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U2-2(14.2mm,82mm) on Multi-Layer And Track (12mm,80mm)(68mm,80mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1971.356mil|Location2.X=1979.023mil|Location1.Y=3145.773mil|Location2.Y=3153.44mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1971.356mil|Location2.X=1979.023mil|Location1.Y=3145.773mil|Location2.Y=3153.44mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U2-3(50.2mm,82mm) on Multi-Layer And Track (12mm,80mm)(68mm,80mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1949.109mil|Location2.X=1956.775mil|Location1.Y=4720.576mil|Location2.Y=4728.243mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1949.109mil|Location2.X=1956.775mil|Location1.Y=4720.576mil|Location2.Y=4728.243mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U2-4(50.2mm,118mm) on Multi-Layer And Track (12mm,120mm)(68mm,120mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID13M0IA3C0GFQMWFWAG01GKWNTO23R0WTHH2VUEB5ECA4KXHPETIE"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=975.351mil|Location2.X=986.601mil|Location1.Y=5152.099mil|Location2.Y=5163.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=975.351mil|Location2.X=986.601mil|Location1.Y=5152.099mil|Location2.Y=5163.349mil|Absolute=True">Silk To Silk Clearance Constraint: (0.184mm &lt; 0.254mm) Between Text "+" (25.009mm,130.232mm) on Top Overlay And Track (24.698mm,125.883mm)(24.698mm,133.497mm) on Top Overlay Silk Text to Silk Clearance [0.184mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3476.487mil|Location2.X=3484.154mil|Location1.Y=4165.129mil|Location2.Y=4172.796mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Code\AD\600-Switch\600m-Switch-V2.0\600m-Switch.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3476.487mil|Location2.X=3484.154mil|Location1.Y=4165.129mil|Location2.Y=4172.796mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "600Ã×ÄÍÑ¹²ÖÇÐ»»°å" (68.453mm,105.942mm) on Top Overlay And Track (88.392mm,96.647mm)(88.392mm,122.047mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

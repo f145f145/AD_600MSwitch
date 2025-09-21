@@ -1,0 +1,98 @@
+Protel Design System Design Rule Check
+PCB File : D:\Code\AD\600-Switch\600m-Switch\600m-Switch.PcbDoc
+Date     : 2025/6/18
+Time     : 11:49:11
+
+Processing Rule : Clearance Constraint (Gap=10mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+Rule Violations :0
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=10mil) (Max=393.701mil) (Preferred=78.74mil) (All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=1mil) (Max=100mil) (All)
+   Violation between Hole Size Constraint: (137.795mil > 100mil) Pad Free-1(1181.102mil,2755.905mil) on Multi-Layer Actual Hole Size = 137.795mil
+   Violation between Hole Size Constraint: (137.795mil > 100mil) Pad Free-1(1181.102mil,5118.11mil) on Multi-Layer Actual Hole Size = 137.795mil
+   Violation between Hole Size Constraint: (137.795mil > 100mil) Pad Free-1(3346.457mil,2755.905mil) on Multi-Layer Actual Hole Size = 137.795mil
+   Violation between Hole Size Constraint: (137.795mil > 100mil) Pad Free-1(3346.457mil,5118.11mil) on Multi-Layer Actual Hole Size = 137.795mil
+Rule Violations :4
+
+Processing Rule : Hole To Hole Clearance (Gap=10mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=10mil) (All),(All)
+   Violation between Minimum Solder Mask Sliver Constraint: (6.866mil < 10mil) Between Pad D1-1(1382.323mil,4955.433mil) on Top Layer And Pad D1-2(1382.323mil,4884.567mil) on Top Layer [Top Solder] Mask Sliver [6.866mil]
+Rule Violations :1
+
+Processing Rule : Silk To Solder Mask (Clearance=10mil) (IsPad),(All)
+   Violation between Silk To Solder Mask Clearance Constraint: (5.849mil < 10mil) Between Pad D1-1(1382.323mil,4955.433mil) on Top Layer And Region (0 hole(s)) Top Overlay [Top Overlay] to [Top Solder] clearance [5.849mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.101mil < 10mil) Between Pad D1-1(1382.323mil,4955.433mil) on Top Layer And Track (1376.417mil,4919.66mil)(1376.417mil,4920.34mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.101mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.099mil < 10mil) Between Pad D1-1(1382.323mil,4955.433mil) on Top Layer And Track (1376.417mil,4990.524mil)(1376.417mil,5012.52mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.099mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.099mil < 10mil) Between Pad D1-2(1382.323mil,4884.567mil) on Top Layer And Track (1376.417mil,4827.481mil)(1376.417mil,4849.476mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.099mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.101mil < 10mil) Between Pad D1-2(1382.323mil,4884.567mil) on Top Layer And Track (1376.417mil,4919.66mil)(1376.417mil,4920.34mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.101mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.1mil < 10mil) Between Pad D1-3(1547.677mil,4920mil) on Top Layer And Track (1624.448mil,4827.481mil)(1624.448mil,4842.042mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.1mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.1mil < 10mil) Between Pad D1-3(1547.677mil,4920mil) on Top Layer And Track (1624.448mil,4997.958mil)(1624.448mil,5012.52mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.1mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (3.772mil < 10mil) Between Pad D3-1(1693.39mil,5025mil) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [3.772mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (3.778mil < 10mil) Between Pad D3-1(1693.39mil,5025mil) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [3.778mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (9.44mil < 10mil) Between Pad D3-1(1693.39mil,5025mil) on Bottom Layer And Track (1745.2mil,4968.85mil)(1745.2mil,5081.15mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [9.44mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (3.914mil < 10mil) Between Pad D3-2(1866.61mil,5025mil) on Bottom Layer And Track (1882.098mil,5071.284mil)(1882.361mil,5080.702mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [3.914mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.362mil < 10mil) Between Pad D3-2(1866.61mil,5025mil) on Bottom Layer And Track (1882.212mil,4968.85mil)(1882.475mil,4978.268mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [4.362mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (3.772mil < 10mil) Between Pad D4-1(2328.39mil,2820mil) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [3.772mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (3.778mil < 10mil) Between Pad D4-1(2328.39mil,2820mil) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [3.778mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (9.44mil < 10mil) Between Pad D4-1(2328.39mil,2820mil) on Bottom Layer And Track (2380.2mil,2763.85mil)(2380.2mil,2876.15mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [9.44mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (3.914mil < 10mil) Between Pad D4-2(2501.61mil,2820mil) on Bottom Layer And Track (2517.098mil,2866.284mil)(2517.361mil,2875.702mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [3.914mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.362mil < 10mil) Between Pad D4-2(2501.61mil,2820mil) on Bottom Layer And Track (2517.212mil,2763.85mil)(2517.475mil,2773.268mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [4.362mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (3.772mil < 10mil) Between Pad D5-1(2186.61mil,2950mil) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [3.772mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (3.778mil < 10mil) Between Pad D5-1(2186.61mil,2950mil) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [3.778mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (9.44mil < 10mil) Between Pad D5-1(2186.61mil,2950mil) on Bottom Layer And Track (2134.8mil,2893.85mil)(2134.8mil,3006.15mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [9.44mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.362mil < 10mil) Between Pad D5-2(2013.39mil,2950mil) on Bottom Layer And Track (1997.525mil,2996.732mil)(1997.788mil,3006.15mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [4.362mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (3.914mil < 10mil) Between Pad D5-2(2013.39mil,2950mil) on Bottom Layer And Track (1997.639mil,2894.298mil)(1997.902mil,2903.716mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [3.914mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5mil < 10mil) Between Pad D6-1(3331.43mil,4870mil) on Top Layer And Track (3325.819mil,4816.606mil)(3325.819mil,4831.705mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [5mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5mil < 10mil) Between Pad D6-1(3331.43mil,4870mil) on Top Layer And Track (3325.819mil,4908.295mil)(3325.819mil,4923.394mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [5mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (6mil < 10mil) Between Pad D6-2(3528.57mil,4870mil) on Top Layer And Region (0 hole(s)) Top Overlay [Top Overlay] to [Top Solder] clearance [6mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (6mil < 10mil) Between Pad D6-2(3528.57mil,4870mil) on Top Layer And Region (0 hole(s)) Top Overlay [Top Overlay] to [Top Solder] clearance [6mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.997mil < 10mil) Between Pad D6-2(3528.57mil,4870mil) on Top Layer And Track (3479.972mil,4816.606mil)(3479.972mil,4923.394mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.997mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5mil < 10mil) Between Pad D7-1(3525mil,4661.43mil) on Bottom Layer And Track (3471.606mil,4655.819mil)(3486.705mil,4655.819mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [5mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (5mil < 10mil) Between Pad D7-1(3525mil,4661.43mil) on Bottom Layer And Track (3563.295mil,4655.819mil)(3578.394mil,4655.819mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [5mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (6mil < 10mil) Between Pad D7-2(3525mil,4858.57mil) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [6mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (6mil < 10mil) Between Pad D7-2(3525mil,4858.57mil) on Bottom Layer And Region (0 hole(s)) Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [6mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.997mil < 10mil) Between Pad D7-2(3525mil,4858.57mil) on Bottom Layer And Track (3471.606mil,4809.972mil)(3578.394mil,4809.972mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [4.997mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (2.838mil < 10mil) Between Pad U2-1(559.055mil,4645.669mil) on Multi-Layer And Track (472.441mil,3149.606mil)(472.441mil,4724.409mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [2.838mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Pad U2-1(559.055mil,4645.669mil) on Multi-Layer And Track (472.441mil,4724.409mil)(2677.165mil,4724.409mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Pad U2-2(559.055mil,3228.346mil) on Multi-Layer And Track (472.441mil,3149.606mil)(2677.165mil,3149.606mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (2.838mil < 10mil) Between Pad U2-2(559.055mil,3228.346mil) on Multi-Layer And Track (472.441mil,3149.606mil)(472.441mil,4724.409mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [2.838mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Pad U2-3(1976.378mil,3228.346mil) on Multi-Layer And Track (472.441mil,3149.606mil)(2677.165mil,3149.606mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Pad U2-4(1976.378mil,4645.669mil) on Multi-Layer And Track (472.441mil,4724.409mil)(2677.165mil,4724.409mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]
+Rule Violations :38
+
+Processing Rule : Silk to Silk (Clearance=10mil) (All),(All)
+   Violation between Silk To Silk Clearance Constraint: (8.681mil < 10mil) Between Arc (620mil,4971.016mil) on Top Overlay And Text "功率电源进线" (530.073mil,4796.998mil) on Top Overlay Silk Text to Silk Clearance [8.681mil]
+Rule Violations :1
+
+Processing Rule : Net Antennae (Tolerance=0mil) (All)
+   Violation between Net Antennae: Via (3690.905mil,2765mil) from Top Layer to Bottom Layer 
+   Violation between Net Antennae: Via (3952.126mil,2765mil) from Top Layer to Bottom Layer 
+   Violation between Net Antennae: Via (4265mil,2875mil) from Top Layer to Bottom Layer 
+   Violation between Net Antennae: Via (4475mil,2870mil) from Top Layer to Bottom Layer 
+   Violation between Net Antennae: Via (685mil,2735mil) from Top Layer to Bottom Layer 
+   Violation between Net Antennae: Via (850mil,2735mil) from Top Layer to Bottom Layer 
+Rule Violations :6
+
+Processing Rule : Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)
+Rule Violations :0
+
+
+Violations Detected : 50
+Waived Violations : 0
+Time Elapsed        : 00:00:02

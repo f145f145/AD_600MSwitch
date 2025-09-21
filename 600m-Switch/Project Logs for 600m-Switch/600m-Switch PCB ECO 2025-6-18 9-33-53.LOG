@@ -1,0 +1,10 @@
+Removed Pin From Net: NetName=PW1-1+ Pin=K1-3
+Removed Pin From Net: NetName=PWS+ Pin=K1-4
+Removed Pin From Net: NetName=PWS+ Pin=K1-5
+Removed Pin From Net: NetName=PW2-1+ Pin=K2-3
+Removed Pin From Net: NetName=PWP+ Pin=K2-4
+Removed Pin From Net: NetName=PWP+ Pin=K2-5
+Added Pin To Net: NetName=PWS+ Pin=K1-3
+Added Pin To Net: NetName=PW1-1+ Pin=K1-5
+Added Pin To Net: NetName=PWP+ Pin=K2-3
+Added Pin To Net: NetName=PW2-1+ Pin=K2-5

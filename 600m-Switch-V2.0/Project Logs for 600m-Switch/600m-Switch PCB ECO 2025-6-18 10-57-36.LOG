@@ -1,0 +1,8 @@
+Removed Pin From Net: NetName=CTL- Pin=D3-2
+Removed Pin From Net: NetName=CTL- Pin=K1-2
+Change Net Name : Old Net Name=CTL- New Net Name=CTL2-
+Added Pin To Net: NetName=CT1L- Pin=D3-2
+Added Pin To Net: NetName=CT1L- Pin=K1-2
+Added Net: Name=CT1L-
+Added Member To Class: ClassName=600m-Switch Member=Component D5 SS14
+Added Member To Class: ClassName=600m-Switch Member=Component D6 SS54

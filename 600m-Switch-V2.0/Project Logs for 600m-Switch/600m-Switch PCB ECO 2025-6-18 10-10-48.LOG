@@ -1,0 +1,8 @@
+Removed Member From Class: ClassName=600m-Switch Member=D2
+Added Pin To Net: NetName=24V+ Pin=K2-5
+Change Net Name : Old Net Name=PW1-1+ New Net Name=PW+
+Change Net Name : Old Net Name=PW1- New Net Name=PW-
+Added Pin To Net: NetName=PWin+ Pin=D1-2
+Added Pin To Net: NetName=PWin+ Pin=H1-1
+Added Pin To Net: NetName=PWin+ Pin=H2-1
+Added Net: Name=PWin+
